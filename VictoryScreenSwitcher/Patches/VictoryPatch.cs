@@ -1,6 +1,8 @@
-﻿using Assets.Scripts.PeroTools.Commons;
-using Assets.Scripts.PeroTools.GeneralLocalization;
+﻿
 using HarmonyLib;
+using Il2Cpp;
+using Il2CppAssets.Scripts.PeroTools.Commons;
+using Il2CppAssets.Scripts.PeroTools.GeneralLocalization;
 
 namespace VictoryScreenSwitcher.Patches;
 
