@@ -68,9 +68,13 @@
             <HintPath>$(MD_DIRECTORY)\MelonLoader\Il2CppAssemblies\UnityEngine.UI.dll</HintPath>
         </Reference>
 
-        <Reference Include="MuseDashMirror">
-            <HintPath>$(MD_DIRECTORY)\Mods\MuseDashMirror.dll</HintPath>
-        </Reference>
+<!--        <Reference Include="MuseDashMirror">-->
+<!--            <HintPath>$(MD_DIRECTORY)\Mods\MuseDashMirror.dll</HintPath>-->
+<!--        </Reference>-->
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="MuseDashMirror" Version="3.3.0" />
     </ItemGroup>
 
     <Target Name="CopyDLLs" AfterTargets="Build">

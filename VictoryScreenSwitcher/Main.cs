@@ -2,6 +2,7 @@
 using System.IO;
 using MelonLoader;
 using MuseDashMirror;
+using MuseDashMirror.Attributes.EventAttributes.PatchEvents;
 using MuseDashMirror.EventArguments;
 // using MuseDashMirror.CommonPatches;
 using Tomlet;
@@ -9,7 +10,7 @@ using static VictoryScreenSwitcher.Patches.MenuPatch;
 
 namespace VictoryScreenSwitcher;
 
-public class Main : MelonMod
+partial class Main : MelonMod
 {
     public override void OnInitializeMelon()
     {
@@ -19,7 +20,6 @@ public class Main : MelonMod
         PatchEvents.SwitchLanguagesPatch += SwitchLanguagesPostfix;
         LoggerInstance.Msg($"{nameof(VictoryScreenSwitcher)} is loaded!");
     }
-
     
     private void DisableToggle(object sender, MenuSelectEventArgs e)
     {

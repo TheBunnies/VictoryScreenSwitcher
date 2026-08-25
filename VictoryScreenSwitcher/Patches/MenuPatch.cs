@@ -4,7 +4,10 @@ using System;
 using Il2CppAssets.Scripts.UI.Panels;
 using MelonLoader;
 using MuseDashMirror.Attributes;
+using MuseDashMirror.Attributes.EventAttributes.PatchEvents;
 using MuseDashMirror.EventArguments;
+using MuseDashMirror.Models;
+using MuseDashMirror.UIComponents;
 using UnityEngine;
 using UnityEngine.UI;
 // using static MuseDashMirror.UICreate.ToggleCreate;
@@ -13,9 +16,7 @@ namespace VictoryScreenSwitcher.Patches;
 
 internal static class MenuPatch
 {
-    // [PnlMenuToggle("DJMax Screen", "DJMax Screen toggle", "hello")]
     internal static GameObject DJMAXToggle { get; set; }
-    // [PnlMenuToggle("Arknights Screen", "Arknights Screen toggle", "hello")]
     internal static GameObject ArknightsToggle { get; set; }
     
     internal static void SwitchLanguagesPostfix(object sender, EventArgs e)
@@ -30,7 +31,6 @@ internal static class MenuPatch
     //     ArknightsToggle.transform.Find("Txt").GetComponent<Text>().text = "Arknights Screen";
     // }
     
-
     internal static void MenuPatchPostfix(object sender, PnlMenuEventArgs e)
     {
         var gameObject = new GameObject("VictorySceneSwitcher");
@@ -50,7 +50,6 @@ internal static class MenuPatch
                 vSelect = transform.gameObject;
             }
         }
-        
         
         if (DJMAXToggle == null && vSelect != null)
         {
