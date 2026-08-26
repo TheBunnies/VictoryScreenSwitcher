@@ -1,106 +1,89 @@
-﻿// using Assets.Scripts.UI.Panels;
-
-using System;
-using Il2CppAssets.Scripts.UI.Panels;
-using MelonLoader;
+﻿using System;
 using MuseDashMirror.Attributes;
 using MuseDashMirror.Attributes.EventAttributes.PatchEvents;
 using MuseDashMirror.EventArguments;
-using MuseDashMirror.Models;
-using MuseDashMirror.UIComponents;
 using UnityEngine;
 using UnityEngine.UI;
-// using static MuseDashMirror.UICreate.ToggleCreate;
-using static MuseDashMirror.UIComponents.ToggleUtils;
+
 namespace VictoryScreenSwitcher.Patches;
 
-internal static class MenuPatch
+internal static partial class MenuPatch
 {
-    internal static GameObject DJMAXToggle { get; set; }
-    internal static GameObject ArknightsToggle { get; set; }
-    
-    internal static void SwitchLanguagesPostfix(object sender, EventArgs e)
+    private static ToggleGroup _victoryToggleGroup;
+
+    private static bool IsDJMAXToggled
     {
-        DJMAXToggle.transform.Find("Txt").GetComponent<Text>().text = "DJMax Screen";
-        ArknightsToggle.transform.Find("Txt").GetComponent<Text>().text = "Arknights Screen";
+        get => Save.Settings.IsDJMAXToggled;
+        set => Save.Settings.IsDJMAXToggled = value;
     }
-    
-    // internal static void S1witchLanguagesPostfix()
-    // {
-    //     DJMAXToggle.transform.Find("Txt").GetComponent<Text>().text = "DJMax Screen";
-    //     ArknightsToggle.transform.Find("Txt").GetComponent<Text>().text = "Arknights Screen";
-    // }
-    
-    internal static void MenuPatchPostfix(object sender, PnlMenuEventArgs e)
+
+    private static bool IsArknightsToggled
     {
-        var gameObject = new GameObject("VictorySceneSwitcher");
-        gameObject.transform.SetParent(e.PnlMenu.transform);
-        var toggleGroup = gameObject.AddComponent<ToggleGroup>();
-        toggleGroup.allowSwitchOff = true;
-        
-        GameObject vSelect = null;
-        
-        MelonLogger.Msg($"this is {e.PnlMenu.transform.parent?.parent.name}");
-        
-        foreach (var @object in e.PnlMenu.transform.parent.parent.Find("Forward"))
+        get => Save.Settings.IsArknightsToggled;
+        set => Save.Settings.IsArknightsToggled = value;
+    }
+
+    private static ToggleGroup VictoryToggleGroup
+    {
+        get
         {
-            var transform = @object.Cast<Transform>();
-            if (transform.name == "PnlVolume")
-            {
-                vSelect = transform.gameObject;
-            }
-        }
-        
-        if (DJMAXToggle == null && vSelect != null)
-        {
-            DJMAXToggle = CreatePnlMenuToggle(
-                "DJMax Screen",
-                "DJMAX screen toggle",
-                Save.Settings.IsDJMAXToggled,
-                new Action<bool>(value => Save.Settings.IsDJMAXToggled = value));
-            DJMAXToggle.TryGetComponent(out Toggle ToggleComponent);
-            ToggleComponent.group = toggleGroup;
-        }
-        
-        if (ArknightsToggle == null && vSelect != null)
-        {
-            ArknightsToggle = CreatePnlMenuToggle(
-                "Arknights Screen",
-                "Arknights screen toggle",
-                Save.Settings.IsArknightsToggled,
-                new Action<bool>(value => Save.Settings.IsArknightsToggled = value));
-            
-            ArknightsToggle.TryGetComponent(out Toggle ToggleComponent);
-            ToggleComponent.group = toggleGroup;
+            if (_victoryToggleGroup != null)
+                return _victoryToggleGroup;
+
+            var gameObject = new GameObject("VictorySceneSwitcher");
+            _victoryToggleGroup = gameObject.AddComponent<ToggleGroup>();
+            _victoryToggleGroup.allowSwitchOff = true;
+            return _victoryToggleGroup;
         }
     }
 
-    // internal static unsafe void M1enuPatchPostfix(PnlMenu __instance)
+    //nameof(VictoryToggleGroup)
+    [PnlMenuToggle(
+        "DJMAX screen toggle",
+        "DJMax Screen",
+        nameof(IsDJMAXToggled),
+        nameof(VictoryToggleGroup))]
+    internal static GameObject DJMAXToggle { get; set; }
+
+    [PnlMenuToggle(
+        "Arknights screen toggle",
+        "Arknights Screen",
+        nameof(IsArknightsToggled),
+        nameof(VictoryToggleGroup))]
+    internal static GameObject ArknightsToggle { get; set; }
+
+    [MenuSelectPatch]
+    private static void DisableToggle(object sender, MenuSelectEventArgs e)
+    {
+        // MenuSelect may fire before PnlMenu creates the custom toggles.
+        var showToggles = e != null && e.ListIndex == 0 && e.Index == 0 && e.IsOn;
+
+        if (DJMAXToggle != null)
+            DJMAXToggle.SetActive(showToggles);
+
+        if (ArknightsToggle != null)
+            ArknightsToggle.SetActive(showToggles);
+    }
+    
+    [SwitchLanguagesPatch]
+    internal static void SwitchLanguagesPostfix(object sender, SwitchLanguagesEventArgs e)
+    {
+        UpdateToggleLabels();
+    }
+
+    // MuseDashMirror 3.4.1 validates the attributed overload with
+    // SwitchLanguagesEventArgs, while the generated subscription uses EventHandler.
+    // private static void SwitchLanguagesPostfix(object sender, EventArgs e)
     // {
-    //     var gameObject = new GameObject("VictorySceneSwitcher");
-    //     gameObject.transform.SetParent(__instance.transform);
-    //     gameObject.AddComponent<ToggleGroup>();
-    //     gameObject.GetComponent<ToggleGroup>().allowSwitchOff = true;
-    //
-    //     GameObject vSelect = null;
-    //     foreach (var @object in __instance.transform.parent.parent.Find("Forward"))
-    //     {
-    //         var transform = @object.Cast<Transform>();
-    //         if (transform.name == "PnlVolume") vSelect = transform.gameObject;
-    //     }
-    //
-    //     fixed (bool* isDJMAXToggled = &Save.Settings.IsDJMAXToggled)
-    //     {
-    //         if (DJMAXToggle == null && vSelect != null)
-    //             DJMAXToggle = CreatePnlMenuToggle("DJMAX screen toggle", isDJMAXToggled, "DJMax Screen", gameObject,
-    //                 gameObject.GetComponent<ToggleGroup>());
-    //     }
-    //
-    //     fixed (bool* isArknightsToggled = &Save.Settings.IsArknightsToggled)
-    //     {
-    //         if (ArknightsToggle == null && vSelect != null)
-    //             ArknightsToggle = CreatePnlMenuToggle("Arknights screen toggle", isArknightsToggled, "Arknights Screen",
-    //                 gameObject, gameObject.GetComponent<ToggleGroup>());
-    //     }
+    //     UpdateToggleLabels();
     // }
+
+    private static void UpdateToggleLabels()
+    {
+        if (DJMAXToggle != null)
+            DJMAXToggle.transform.Find("Txt").GetComponent<Text>().text = "DJMax Screen";
+
+        if (ArknightsToggle != null)
+            ArknightsToggle.transform.Find("Txt").GetComponent<Text>().text = "Arknights Screen";
+    }
 }

@@ -74,7 +74,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="MuseDashMirror" Version="3.3.0" />
+        <PackageReference Include="MuseDashMirror" Version="3.4.1" />
     </ItemGroup>
 
     <Target Name="CopyDLLs" AfterTargets="Build">

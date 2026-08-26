@@ -9,7 +9,8 @@ namespace VictoryScreenSwitcher.Patches;
 [HarmonyPatch(typeof(PnlVictory), "InitControl")]
 public static class VictoryPatch
 {
-    private static void Postfix(PnlVictory __instance)
+    [HarmonyPostfix]
+    private static void SelectVictoryControls(PnlVictory __instance)
     {
         if (Save.Settings.IsDJMAXToggled)
             __instance.m_CurControls = __instance.pnlControls[1].GetPnlVictoryControls(
