@@ -65,11 +65,11 @@ internal static partial class MenuPatch
             ArknightsToggle.SetActive(showToggles);
     }
     
-    [SwitchLanguagesPatch]
-    internal static void SwitchLanguagesPostfix(object sender, SwitchLanguagesEventArgs e)
-    {
-        UpdateToggleLabels();
-    }
+    // [SwitchLanguagesPatch]
+    // internal static void SwitchLanguagesPostfix(object sender, SwitchLanguagesEventArgs e)
+    // {
+    //     UpdateToggleLabels();
+    // }
 
     // MuseDashMirror 3.4.1 validates the attributed overload with
     // SwitchLanguagesEventArgs, while the generated subscription uses EventHandler.
