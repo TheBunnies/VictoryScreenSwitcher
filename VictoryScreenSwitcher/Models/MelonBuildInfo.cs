@@ -10,7 +10,7 @@ public static class MelonBuildInfo
 
     public const string Company = null;
 
-    public const string Version = "1.2.3";
+    public const string Version = "1.2.4";
 
     public const string DownloadLink = null;
 }
