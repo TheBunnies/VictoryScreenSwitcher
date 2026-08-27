@@ -36,8 +36,7 @@ internal static partial class MenuPatch
             return _victoryToggleGroup;
         }
     }
-
-    //nameof(VictoryToggleGroup)
+    
     [PnlMenuToggle(
         "DJMAX screen toggle",
         "DJMax Screen",
@@ -70,14 +69,6 @@ internal static partial class MenuPatch
     // {
     //     UpdateToggleLabels();
     // }
-
-    // MuseDashMirror 3.4.1 validates the attributed overload with
-    // SwitchLanguagesEventArgs, while the generated subscription uses EventHandler.
-    // private static void SwitchLanguagesPostfix(object sender, EventArgs e)
-    // {
-    //     UpdateToggleLabels();
-    // }
-
     private static void UpdateToggleLabels()
     {
         if (DJMAXToggle != null)
