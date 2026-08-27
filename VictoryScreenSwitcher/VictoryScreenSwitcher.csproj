@@ -47,13 +47,6 @@
         <Reference Include="MelonLoader">
             <HintPath>$(MD_DIRECTORY)\MelonLoader\net6\MelonLoader.dll</HintPath>
         </Reference>
-<!--        <Reference Include="MuseDashMirror">-->
-<!--            <HintPath>..\Binaries\MuseDashMirror.dll</HintPath>-->
-<!--            <Private>False</Private>-->
-<!--        </Reference>-->
-<!--        <Reference Include="Sirenix.Serialization">-->
-<!--            <HintPath>..\Binaries\Sirenix.Serialization.dll</HintPath>-->
-<!--        </Reference>-->
         <Reference Include="Il2CppSirenix.Serialization">
             <HintPath>$(MD_DIRECTORY)\MelonLoader\Il2CppAssemblies\Il2CppSirenix.Serialization.dll</HintPath>
         </Reference>
@@ -67,10 +60,6 @@
         <Reference Include="UnityEngine.UI">
             <HintPath>$(MD_DIRECTORY)\MelonLoader\Il2CppAssemblies\UnityEngine.UI.dll</HintPath>
         </Reference>
-
-<!--        <Reference Include="MuseDashMirror">-->
-<!--            <HintPath>$(MD_DIRECTORY)\Mods\MuseDashMirror.dll</HintPath>-->
-<!--        </Reference>-->
     </ItemGroup>
 
     <ItemGroup>
